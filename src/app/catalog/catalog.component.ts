@@ -8,7 +8,9 @@ import { IProduct } from './product.model';
 })
 export class CatalogComponent {
   products: any[] = [];
+  cart: IProduct[] = [];
   filter: string = '';
+
   constructor() {
     this.products = [
       {
@@ -187,20 +189,13 @@ export class CatalogComponent {
     ];
   }
 
-  getImageUrl(product: IProduct) : string | null {
-    if(!product?.imageName) return null;
-
-    return '/assets/images/robot-parts/' + product.imageName;
-
-  }
-
   getFilteredProducts() {
     return this.filter === '' ? this.products : this.products.filter( product => product.category == this.filter);
   }
 
-  getDiscountClasses(product: IProduct): string[] {
-    if(!product?.discount) return [];
-    
-    return ['line-through-text'];
+  addToCard(product: IProduct) {
+    this.cart.push(product);
+
+    console.log(`Product added to cart: ${product?.name}`);
   }
 }
