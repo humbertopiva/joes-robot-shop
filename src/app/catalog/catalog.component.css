@@ -75,6 +75,9 @@
 }
 
 .discount {
-  margin-top: 15px;
   color: #d25ca1;
+}
+
+.line-through-text {
+  text-decoration: line-through;
 }

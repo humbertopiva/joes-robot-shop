@@ -1,5 +1,5 @@
 <div class="container">
-  <div class="filters">
+  <div class="filters bold">
     <a class="button" (click)="filter = 'Heads'">Heads</a>
     <a class="button" (click)="filter = 'Arms'">Arms</a>
     <a class="button" (click)="filter = 'Torsos'">Torsos</a>
@@ -19,7 +19,7 @@
           </div>
         </div>
         <div class="price">
-          <div *ngIf="!product?.discount">{{product?.price | currency}}</div>
+          <div [ngClass]="getDiscountClasses(product)">{{product?.price | currency}}</div>
           <div *ngIf="product?.discount" class="discount">{{ product.price * (1 - product.discount) | currency}}</div>
           <button class="cta">Buy</button>
         </div>

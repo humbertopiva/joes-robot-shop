@@ -197,4 +197,10 @@ export class CatalogComponent {
   getFilteredProducts() {
     return this.filter === '' ? this.products : this.products.filter( product => product.category == this.filter);
   }
+
+  getDiscountClasses(product: IProduct): string[] {
+    if(!product?.discount) return [];
+    
+    return ['line-through-text'];
+  }
 }
