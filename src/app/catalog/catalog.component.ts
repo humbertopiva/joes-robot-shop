@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IProduct } from './product.model';
+import { CartService } from '../cart.service';
 
 @Component({
   selector: 'bot-catalog',
@@ -8,10 +9,9 @@ import { IProduct } from './product.model';
 })
 export class CatalogComponent {
   products: any[] = [];
-  cart: IProduct[] = [];
   filter: string = '';
 
-  constructor() {
+  constructor(private cartService: CartService) {
     this.products = [
       {
         id: 1,
@@ -194,8 +194,6 @@ export class CatalogComponent {
   }
 
   addToCard(product: IProduct) {
-    this.cart.push(product);
-
-    console.log(`Product added to cart: ${product?.name}`);
+    this.cartService.add(product);
   }
 }
